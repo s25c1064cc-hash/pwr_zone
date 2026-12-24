@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 # SPDX-FileCopyrightText: 2026 Kenma Taniguchi
 # SPDX-License-Identifier: BSD-3-Clause
+import argparse
 import sys
 
 
@@ -23,13 +24,37 @@ def get_zone(power, ftp):
 
 
 def main():
-    ftp = 250.0
-    for line in sys.stdin:
-        line = line.strip()
+    parser = argparse.ArgumentParser(
+        description="Classify cycling power values (W) from stdin into Coggan zones."
+    )
+    parser.add_argument(
+        "-f",
+        "--ftp",
+        type=float,
+        default=250.0,
+        help="FTP value in watts (default: 250.0)",
+    )
+    args = parser.parse_args()
+
+    if args.ftp <= 0:
+        print("Error: FTP must be greater than 0.", file=sys.stderr)
+        sys.exit(1)
+
+    for line_no, raw_line in enumerate(sys.stdin, start=1):
+        line = raw_line.strip()
         if not line:
             continue
-        power = float(line)
-        print(get_zone(power, ftp))
+        try:
+            power = float(line)
+        except ValueError:
+            print(f"Error: invalid number on line {line_no}: {line}", file=sys.stderr)
+            sys.exit(1)
+
+        if power < 0:
+            print(f"Error: negative power on line {line_no}: {power}", file=sys.stderr)
+            sys.exit(1)
+
+        print(get_zone(power, args.ftp))
 
 
 if __name__ == "__main__":
