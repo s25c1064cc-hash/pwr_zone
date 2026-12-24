@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+# SPDX-FileCopyrightText: 2026 Kenma Taniguchi
+# SPDX-License-Identifier: BSD-3-Clause
+import sys
+
+
+def get_zone(power, ftp):
+    ratio = power / ftp
+    if ratio < 0.55:
+        return "Z1"
+    elif ratio < 0.75:
+        return "Z2"
+    elif ratio < 0.90:
+        return "Z3"
+    elif ratio < 1.05:
+        return "Z4"
+    elif ratio < 1.20:
+        return "Z5"
+    elif ratio < 1.50:
+        return "Z6"
+    else:
+        return "Z7"
+
+
+def main():
+    ftp = 250.0
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        power = float(line)
+        print(get_zone(power, ftp))
+
+
+if __name__ == "__main__":
+    main()
