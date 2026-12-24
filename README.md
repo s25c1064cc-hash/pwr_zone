@@ -106,4 +106,4 @@ $ printf "100\n120\n160\n200\n200\n" | ./pwr_zone -f 200 | sort | uniq -c
 ## ライセンス
 
 * このソフトウェアパッケージは, 3条項BSDライセンスの下, 再頒布および使用が許可されます.
-* © 2026 Kenma Taniguchi
+* © 2026 Kenshin Taniguchi
