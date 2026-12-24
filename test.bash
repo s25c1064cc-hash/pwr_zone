@@ -1,5 +1,5 @@
 #!/bin/bash -xv
-# SPDX-FileCopyrightText: 2026 Kenma Taniguchi
+# SPDX-FileCopyrightText: 2026 Kenshin Taniguchi
 # SPDX-License-Identifier: BSD-3-Clause
 
 ng () {
