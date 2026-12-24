@@ -7,7 +7,7 @@
 ## インストール
 
 ```bash
-$ git clone [https://github.com/s25c1064cc-hash/pwr_zone.git](https://github.com/s25c1064cc-hash/pwr_zone.git)
+$ git clone https://github.com/s25c1064cc-hash/pwr_zone.git
 $ cd pwr_zone
 ```
 
