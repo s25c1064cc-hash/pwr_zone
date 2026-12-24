@@ -55,7 +55,7 @@ Z6
 他のLinuxコマンドと組み合わせてゾーンごとの件数を集計する例:
 
 ```bash
-$ printf "100\n120\n160\n200\n200\n" | ./pwr_zone -f 200 | sort | uniq -c
+printf "100\n120\n160\n200\n200\n" | ./pwr_zone -f 200 | sort | uniq -c
       1 Z1
       1 Z2
       1 Z3
